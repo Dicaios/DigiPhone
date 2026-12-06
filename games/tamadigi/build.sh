@@ -29,7 +29,7 @@ mkdir -p "$GEN" "$OUT"
 { echo '#include "proto.h"'; cat "$TD/TamaDigi.ino"; } > "$GEN/sketch.cpp"
 
 em++ -std=c++17 -O2 -w \
-  -I"$GEN" -I"$EMU" -I"$TD" \
+  -I"$GEN" -I"$HERE/overlay" -I"$EMU" -I"$TD" \
   -DSPRITE_DIR='"/data/mons"' \
   "$GEN/sketch.cpp" "$EMU/wavout.cpp" "$TD/gbsynth.cpp" "$TD/pet.cpp" "$TD/i18n.cpp" \
   "$TD/party.cpp" "$TD/battle.cpp" "$TD/link.cpp" "$TD/save.cpp" "$TD/inventory.cpp" "$TD/wild.cpp" \

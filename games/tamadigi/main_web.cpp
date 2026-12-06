@@ -13,6 +13,8 @@
 //   - touch input comes from JavaScript instead of SDL mouse events
 //   - the framebuffer is handed to a <canvas> instead of an SDL texture
 //   - no stdin console, no exec()-based crash simulation
+//   - Spanish as the default language
+// Round-panel backgrounds are squared by overlay/Arduino_GFX_Library.h.
 #include <emscripten.h>
 #include <ctime>
 #include <cstdio>
@@ -21,6 +23,7 @@
 #include "Arduino_GFX_Library.h"
 #include "Preferences.h"
 #include "pet.h"
+#include "i18n.h"
 
 // --- Arduino runtime globals (main_sdl.cpp defines these on desktop) ---
 uint32_t g_seed = 0xC0FFEE;
@@ -104,6 +107,16 @@ EMSCRIPTEN_KEEPALIVE void td_start() {
   if (g_started) return;
   emuSetSpriteDir("/data/mons");
   nvsLoad(SAVE_PATH);
+  // Spanish by default. The game already ships a Spanish translation but
+  // defaults to English (LANG_DEFAULT in i18n.h). Only when no language has
+  // been saved yet, so a language picked in the game's settings still wins.
+  {
+    Preferences p;
+    p.begin("tamadigi", true);
+    bool chosen = p.isKey("lang");
+    p.end();
+    if (!chosen) setLang(LANG_ES);
+  }
   // A real clock, so setup() takes the "RTC has time" path and applies the
   // time that passed while the page was closed (pet.syncClock).
   rtcSetEpoch((uint32_t)time(nullptr));
