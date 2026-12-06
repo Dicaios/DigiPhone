@@ -1,0 +1,3 @@
+[submodule "vendor/TamaDigi"]
+	path = vendor/TamaDigi
+	url = https://github.com/joop0810/TamaDigi.git

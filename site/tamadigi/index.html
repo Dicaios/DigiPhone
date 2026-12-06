@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0d12">
+<title>TamaDigi · DigiPhone</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="game">
+<header class="bar">
+  <a class="back" href="../" aria-label="Volver al menú">‹ Juegos</a>
+  <span class="title">TamaDigi</span>
+  <span class="status" id="status"></span>
+</header>
+<main class="stage">
+  <canvas id="panel" width="466" height="466" aria-label="Pantalla de TamaDigi"></canvas>
+  <div class="overlay" id="overlay">
+    <p id="msg">Cargando…</p>
+    <div class="progress"><div id="bar"></div></div>
+    <button id="retry" hidden>Reintentar</button>
+  </div>
+</main>
+<script src="tamadigi.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

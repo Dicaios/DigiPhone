@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DigiPhone">
+<meta name="theme-color" content="#0b0d12">
+<title>DigiPhone</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="menu">
+  <h1>DigiPhone</h1>
+  <p class="sub">Tus mascotas virtuales en el iPhone.</p>
+
+  <!-- Each game is a folder under site/ with its own index.html. -->
+  <nav class="games">
+    <a class="game-card" href="tamadigi/">
+      <span class="thumb"></span>
+      <span>
+        <h2>TamaDigi</h2>
+        <p>Cría a tu compañero desde el huevo.</p>
+      </span>
+    </a>
+    <div class="game-card disabled" aria-disabled="true">
+      <span class="thumb soon"></span>
+      <span>
+        <h2>Digivice</h2>
+        <p>Próximamente. Necesitará la ROM de tu propio aparato.</p>
+      </span>
+    </div>
+  </nav>
+
+  <p class="foot">
+    Proyecto personal y no comercial. TamaDigi es de
+    <a href="https://github.com/joop0810/TamaDigi">joop0810</a> (código MIT). Digimon y sus gráficos
+    son © Bandai / Toei Animation; esta web no los aloja, se descargan del repositorio original.
+  </p>
+</main>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

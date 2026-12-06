@@ -1,0 +1,58 @@
+# Builds the WebAssembly games and publishes site/ to GitHub Pages.
+# Pull requests only build (to catch breakage); pushes to main also deploy.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Install Emscripten
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
+        env:
+          EMSDK_VERSION: 7.0.3
+      - name: Build TamaDigi
+        run: |
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          bash games/tamadigi/build.sh
+      - name: Check that no Bandai sprites or ROMs are published
+        run: |
+          if find site -type f \( -name '*.pak' -o -name '*.bin' -o -name '*.rom' -o -name '*.nvs' \) | grep .; then
+            echo "Refusing to publish sprite packs, ROMs or saves" >&2
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
