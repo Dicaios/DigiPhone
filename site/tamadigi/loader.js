@@ -104,6 +104,7 @@ async function boot() {
   M._td_start();
   $('overlay').hidden = true;
   wireTouch(M);
+  wirePad(M);
   wireLifecycle(M);
 }
 
@@ -156,6 +157,30 @@ function wireTouch(M) {
   canvas.addEventListener('pointercancel', up);
   // no long-press menu, double-tap zoom or scrolling on the panel
   canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+}
+
+// The buttons under the panel replay a finger gesture. The sketch resolves a
+// swipe on release when it moved more than 80 px along one axis (and under
+// 70 px along the other) within 800 ms; it polls touch every 20 ms, so each
+// step is held for a few polls.
+const SWIPES = { left: [-160, 0], right: [160, 0], up: [0, -160], down: [0, 160] };
+let gesturing = false;
+function swipe(M, dir) {
+  if (gesturing) return;
+  gesturing = true;
+  const [dx, dy] = SWIPES[dir];
+  const x0 = PANEL / 2 - dx / 2, y0 = PANEL / 2 - dy / 2;
+  const steps = [[x0, y0, 1], [x0 + dx / 2, y0 + dy / 2, 1], [x0 + dx, y0 + dy, 1], [x0 + dx, y0 + dy, 0]];
+  steps.forEach(([x, y, down], i) => setTimeout(() => {
+    M._td_touch(Math.round(x), Math.round(y), down);
+    if (i === steps.length - 1) gesturing = false;
+  }, i * 60));
+}
+
+function wirePad(M) {
+  for (const b of document.querySelectorAll('#pad [data-swipe]')) {
+    b.addEventListener('click', () => swipe(M, b.dataset.swipe));
+  }
 }
 
 function wireLifecycle(M) {

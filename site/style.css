@@ -53,17 +53,37 @@ body.game { display: flex; flex-direction: column; overflow: hidden; touch-actio
 .bar .back { color: var(--accent); text-decoration: none; font-size: 17px; }
 .bar .title { font-weight: 600; }
 .bar .status { color: var(--muted); font-size: 13px; min-width: 64px; text-align: right; }
-.stage { flex: 1; display: grid; place-items: center; position: relative; padding: 12px; }
+.stage { position: relative; flex: none; }
 #panel {
-  width: min(calc(100vw - 48px), calc(100vh - 140px), 640px);
+  display: block;
+  width: min(100vw, calc(100vh - 260px));
   height: auto;
   aspect-ratio: 1;
-  border-radius: 50%;
+  margin: 0 auto;
   background: #000;
-  box-shadow: 0 0 0 10px #1b1f29, 0 0 0 12px #2a3040, 0 18px 50px rgba(0, 0, 0, 0.6);
   touch-action: none;
-  image-rendering: auto;
 }
+.pad {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  padding: 14px 16px 18px;
+  min-height: 150px;
+  max-height: 300px;
+}
+.pad button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--line); border-radius: 18px;
+  font-size: 34px; line-height: 1; padding: 0;
+  touch-action: manipulation;
+}
+.pad button small { font-size: 13px; color: var(--muted); }
+.pad button:active { background: #232937; }
+.pad .wide { grid-column: span 3; flex-direction: row; gap: 10px; padding: 14px 0; font-size: 22px; }
+.pad .wide small { font-size: 15px; }
 .overlay {
   position: absolute; inset: 0; display: grid; place-content: center; gap: 14px;
   text-align: center; background: rgba(11, 13, 18, 0.92);
