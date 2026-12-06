@@ -26,6 +26,15 @@
     <button id="retry" hidden>Reintentar</button>
   </div>
 </main>
+<!-- Each button plays the same gesture a finger would on the panel (see
+     loader.js), so the game code is unchanged: swipes left/right move between
+     tiles, down goes back, up opens details. -->
+<nav class="pad" id="pad" aria-label="Controles">
+  <button data-swipe="right" aria-label="Anterior">‹</button>
+  <button data-swipe="up" aria-label="Detalles"><span>⌃</span><small>Detalles</small></button>
+  <button data-swipe="left" aria-label="Siguiente">›</button>
+  <button class="wide" data-swipe="down" aria-label="Atrás"><span>⌄</span><small>Atrás</small></button>
+</nav>
 <script src="tamadigi.js"></script>
 <script src="loader.js"></script>
 </body>
