@@ -3,10 +3,8 @@
 Mascotas virtuales en el iPhone (y en cualquier móvil), como **web app instalable**.
 Sin App Store, sin Mac y sin que caduque a los 7 días.
 
-| Juego | Estado |
-|---|---|
-| **TamaDigi** | Jugable: sprites, táctil y partida guardada. Sin sonido ni combate entre dispositivos todavía. |
-| **Digivice** | Previsto, a partir de [BrickEmuPy](https://github.com/azya52/BrickEmuPy). Necesitará la ROM de tu propio aparato. |
+Al abrir DigiPhone se entra directamente en **TamaDigi**, en español, con la pantalla cuadrada a
+todo lo ancho y botones de navegación debajo. Sin sonido ni combate entre dispositivos todavía.
 
 ## Instalar en el iPhone
 
@@ -24,9 +22,12 @@ redonda. Su emulador de escritorio (`tools/emu`) compila el juego **sin modifica
 sustituye el hardware. DigiPhone compila ese mismo código a WebAssembly con Emscripten:
 
 - `vendor/TamaDigi`: el repositorio original como submódulo, fijado en v1.2.0. No se toca.
-- `games/tamadigi/main_web.cpp`: lo único nuevo en C++. Sustituye a `main_sdl.cpp`: hora real,
-  guardado, táctil desde JavaScript y pantalla en un `<canvas>`.
-- `site/`: la web. `index.html` es el menú de juegos; cada juego vive en su carpeta.
+- `games/tamadigi/main_web.cpp`: sustituye a `main_sdl.cpp`: hora real, guardado, táctil desde
+  JavaScript, pantalla en un `<canvas>` y español como idioma por defecto (la traducción ya viene
+  en el juego original).
+- `games/tamadigi/overlay/Arduino_GFX_Library.h`: capa sobre el lienzo del emulador que convierte
+  los fondos redondos (pensados para la pantalla circular original) en fondos cuadrados.
+- `site/`: la web. `index.html` es la pantalla del juego.
 - `site/tamadigi/loader.js`: monta el almacenamiento, descarga los sprites y arranca el juego.
 
 ### Sprites y derechos
@@ -49,7 +50,8 @@ python3 -m http.server 8000 --directory site    # abre http://localhost:8000
 
 Cada push a `main` compila y publica en GitHub Pages (`.github/workflows/pages.yml`).
 
-## Añadir un juego
+## Actualizar TamaDigi
 
-1. Crea `site/<juego>/index.html` (y su compilación en `games/<juego>/`).
-2. Añade su tarjeta en `site/index.html` y sus archivos en `SHELL` de `site/sw.js`.
+Ningún archivo del original se modifica: los cambios viven en `games/tamadigi/`. Para pasar a una
+versión nueva, mueve el submódulo `vendor/TamaDigi` a ese commit, actualiza `UPSTREAM_SHA` en
+`site/tamadigi/loader.js` (de ahí se descargan los sprites) y compila.
